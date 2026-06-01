@@ -51,6 +51,7 @@ if (isset($_POST['simpan_tiket'])) {
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 <body>
 <div class="container mt-5">

@@ -52,6 +52,7 @@ if (isset($_POST['simpan_event'])) {
         .form-control { border-radius: 10px; border: 1px solid #e2e8f0; background-color: #f8fafc; }
         .card { border-radius: 16px; }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 <body class="py-5">
 <div class="container">

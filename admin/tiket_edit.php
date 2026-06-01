@@ -22,6 +22,7 @@ $events = $pdo->query("SELECT id_event, nama_event FROM event")->fetchAll();
     <meta charset="UTF-8">
     <title>Edit Tiket</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 <div class="container mt-5 col-md-6">

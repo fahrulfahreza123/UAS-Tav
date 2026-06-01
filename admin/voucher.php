@@ -63,6 +63,7 @@ $data_voucher = $stmt->fetchAll();
         .table td { padding: 16px; vertical-align: middle; font-size: 0.9rem; }
         .btn-action { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; transition: all 0.2s; }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 <body>
 

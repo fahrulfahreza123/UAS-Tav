@@ -52,6 +52,7 @@ if (isset($_POST['btn_checkin'])) {
         .main-content { margin-left: 260px; padding: 40px; }
         .card-custom { border: none; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); background: #fff; }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 <body>
 

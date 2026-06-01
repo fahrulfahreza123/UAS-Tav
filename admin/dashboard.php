@@ -212,14 +212,20 @@ if ($view === 'orders') {
             color: #64748b;
         }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 
 <body>
     <?php include __DIR__ . '/../includes/partials/admin_sidebar.php'; ?>
 
-<div class="main-content">
-        <div class="d-flex justify-content-between align-items-center mb-5">
-            <h2 class="fw-bold text-dark m-0">Selamat Datang, <?= htmlspecialchars($nama_admin); ?>!</h2>
+    <div class="main-content">
+        <div class="admin-hero d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="admin-eyebrow">Dashboard Admin</span>
+                <h2 class="fw-bold text-dark m-0">Selamat Datang, <?= htmlspecialchars($nama_admin); ?>!</h2>
+                <p class="text-muted small m-0">Pantau transaksi, penjualan tiket, dan data pengguna dari satu panel.</p>
+            </div>
+            <a href="event_tambah.php" class="btn btn-primary px-4">Tambah Event</a>
         </div>
 
         <?php if (!empty($success_admin)): ?><div class="alert alert-success"><?= htmlspecialchars($success_admin) ?></div><?php endif; ?>
@@ -227,21 +233,27 @@ if ($view === 'orders') {
 
         <div class="row g-4 mb-4">
             <div class="col-md-4"><a href="dashboard.php?view=users" class="card-link">
-                    <div class="card card-custom p-4 text-center">
+                    <div class="card card-custom stat-card p-4">
+                        <div class="stat-icon">US</div>
                         <h6 class="text-secondary">Total User</h6>
-                        <h2 class="fw-bold"><?= number_format($total_user) ?></h2><small class="text-primary">Lihat Detail</small>
+                        <h2 class="fw-bold"><?= number_format($total_user) ?></h2>
+                        <small class="text-primary">Lihat Detail</small>
                     </div>
                 </a></div>
             <div class="col-md-4"><a href="dashboard.php?view=orders" class="card-link">
-                    <div class="card card-custom p-4 text-center">
+                    <div class="card card-custom stat-card p-4">
+                        <div class="stat-icon">OR</div>
                         <h6 class="text-secondary">Total Order</h6>
-                        <h2 class="fw-bold"><?= number_format($total_order) ?></h2><small class="text-primary">Lihat Detail</small>
+                        <h2 class="fw-bold"><?= number_format($total_order) ?></h2>
+                        <small class="text-primary">Lihat Detail</small>
                     </div>
                 </a></div>
             <div class="col-md-4">
-                <div class="card card-custom p-4 text-center">
+                <div class="card card-custom stat-card p-4">
+                    <div class="stat-icon">RP</div>
                     <h6 class="text-secondary">Total Pendapatan</h6>
                     <h2 class="fw-bold">Rp <?= number_format($total_pendapatan, 0, ',', '.') ?></h2>
+                    <small class="text-muted">Dari order paid</small>
                 </div>
             </div>
         </div>

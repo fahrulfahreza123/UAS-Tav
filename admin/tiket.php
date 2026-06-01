@@ -154,6 +154,7 @@ $data_tiket = $pdo->query($query)->fetchAll();
             transition: all 0.2s;
         }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 
 <body>

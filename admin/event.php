@@ -78,6 +78,7 @@ try {
         .btn-action { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
         .poster-img { width: 45px; height: 60px; object-fit: cover; border-radius: 6px; }
     </style>
+    <link href="admin_style.css" rel="stylesheet">
 </head>
 <body>
 
