@@ -9,10 +9,12 @@ require_once '../config/koneksi.php'; // Pastikan file koneksi menggunakan varia
 if (isset($_POST['simpan_event'])) {
     $nama_event   = trim($_POST['nama_event']);
     $tanggal      = $_POST['tanggal'];
+    $tanggal_selesai = $_POST['tanggal_selesai'] ?? null;
     $jam_mulai    = $_POST['jam_mulai'];
     $jam_selesai  = $_POST['jam_selesai'];
     $deskripsi    = trim($_POST['deskripsi']); // Mengambil input deskripsi
     $id_venue     = intval($_POST['id_venue']);
+
 
     $nama_file    = $_FILES['poster']['name'];
     $path_folder  = "../asset/poster/"; 
@@ -24,9 +26,10 @@ if (isset($_POST['simpan_event'])) {
 
     if (move_uploaded_file($_FILES['poster']['tmp_name'], $target_file)) {
         try {
-            // Query sudah disesuaikan dengan kolom baru (deskripsi)
-            $stmt = $pdo->prepare("INSERT INTO event (nama_event, tanggal, jam_mulai, jam_selesai, deskripsi, gambar_event, id_venue) VALUES (?, ?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$nama_event, $tanggal, $jam_mulai, $jam_selesai, $deskripsi, $nama_file_baru, $id_venue]);
+            // Query sesuai dengan kolom event (termasuk tanggal_selesai)
+            $stmt = $pdo->prepare("INSERT INTO event (nama_event, tanggal, tanggal_selesai, jam_mulai, jam_selesai, deskripsi, gambar_event, id_venue) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+            $stmt->execute([$nama_event, $tanggal, $tanggal_selesai, $jam_mulai, $jam_selesai, $deskripsi, $nama_file_baru, $id_venue]);
+
             
             $_SESSION['success'] = "Event baru sukses ditambahkan!";
             header("Location: event.php");
@@ -87,6 +90,12 @@ if (isset($_POST['simpan_event'])) {
                         <label class="form-label small fw-semibold text-secondary">Tanggal</label>
                         <input type="date" name="tanggal" class="form-control" required>
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Tanggal Selesai</label>
+                        <input type="date" name="tanggal_selesai" class="form-control" required>
+                    </div>
+
                     <div class="row">
                         <div class="col mb-3">
                             <label class="form-label small fw-semibold text-secondary">Jam Mulai</label>
@@ -97,6 +106,7 @@ if (isset($_POST['simpan_event'])) {
                             <input type="time" name="jam_selesai" class="form-control" required>
                         </div>
                     </div>
+
                     <div class="mb-3">
                         <label class="form-label small fw-semibold text-secondary">Deskripsi</label>
                         <textarea name="deskripsi" class="form-control" rows="3" required></textarea>

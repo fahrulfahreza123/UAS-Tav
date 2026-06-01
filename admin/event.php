@@ -105,7 +105,8 @@ try {
                         <th width="5%">No</th>
                         <th width="8%">Poster</th>
                         <th width="20%">Nama Event</th>
-                        <th width="15%">Waktu</th>
+                        <th width="20%">Waktu</th>
+
                         <th width="22%">Deskripsi</th>
                         <th width="10%">Venue</th>
                         <th width="20%" class="text-center">Aksi</th>
@@ -124,9 +125,10 @@ try {
                             </td>
                             <td><span class="fw-semibold"><?= htmlspecialchars($e['nama_event']) ?></span></td>
                             <td>
-                                <small class="text-dark d-block"><b><?= date('d M Y', strtotime($e['tanggal'])) ?></b></small>
-                                <small class="text-secondary"><?= substr($e['jam_mulai'],0,5) ?> - <?= substr($e['jam_selesai'],0,5) ?></small>
+<small class="text-dark d-block"><b><?= date('d M Y', strtotime($e['tanggal'])) ?></b>  s/d <b><?= !empty($e['tanggal_selesai']) ? date('d M Y', strtotime($e['tanggal_selesai'])) : '-' ?></b></small>
+                                <small class="text-secondary"><?= substr($e['jam_mulai'], 0, 5) ?> - <?= substr($e['jam_selesai'], 0, 5) ?></small>
                             </td>
+
                             <td><small class="text-muted"><?= htmlspecialchars(substr($e['deskripsi'] ?? '', 0, 50)) . (strlen($e['deskripsi'] ?? '') > 50 ? '...' : '') ?></small></td>
                             <td><span class="badge bg-light text-dark border"><?= htmlspecialchars($e['nama_venue'] ?? 'N/A') ?></span></td>
                             <td class="text-center">

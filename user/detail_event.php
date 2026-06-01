@@ -72,8 +72,14 @@ $hasPoster = !empty($poster) && file_exists($posterPath);
                     <div class="info-grid mb-4">
                         <div class="info-item">
                             <div class="info-label">Tanggal</div>
-                            <div><?= date('d M Y', strtotime($event['tanggal'])); ?></div>
+                            <div>
+                                <?= date('d M Y', strtotime($event['tanggal'])); ?> s/d 
+                            </div>
+                            <div>
+                                <?= !empty($event['tanggal_selesai']) ? date('d M Y', strtotime($event['tanggal_selesai'])) : '-'; ?>
+                            </div>
                         </div>
+
                         <div class="info-item">
                             <div class="info-label">Jam</div>
                             <div><?= substr($event['jam_mulai'], 0, 5); ?> - <?= substr($event['jam_selesai'], 0, 5); ?></div>
