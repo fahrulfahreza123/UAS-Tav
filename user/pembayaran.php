@@ -4,8 +4,17 @@ require_once '../config/koneksi.php';
 
 $id_order = $_GET['id_order'] ?? 0;
 
-// Query diperbaiki: mengganti 'user' menjadi 'users' (sesuaikan jika nama tabel Anda berbeda)
-$stmt = $pdo->prepare("SELECT o.*, u.nama FROM orders o JOIN users u ON o.id_user = u.id_user WHERE o.id_order = ?");
+// Ambil data order + daftar kode tiket (jika ada)
+$stmt = $pdo->prepare("SELECT 
+                            o.*,
+                            u.nama,
+                            GROUP_CONCAT(a.kode_tiket ORDER BY a.id_attendee SEPARATOR ', ') AS daftar_kode_tiket
+                        FROM orders o
+                        JOIN users u ON o.id_user = u.id_user
+                        LEFT JOIN order_detail od ON od.id_order = o.id_order
+                        LEFT JOIN attendee a ON a.id_detail = od.id_detail
+                        WHERE o.id_order = ?
+                        GROUP BY o.id_order, u.nama");
 $stmt->execute([$id_order]);
 $order = $stmt->fetch();
 
@@ -15,12 +24,17 @@ if (!$order) {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        .main-content { margin-left: 260px; padding: 40px; }
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
     </style>
 </head>
+
 <body class="bg-light">
     <?php include 'sidebar_user.php'; ?>
 
@@ -30,7 +44,7 @@ if (!$order) {
             <div class="alert alert-info">
                 Halo <b><?= htmlspecialchars($order['nama'] ?? 'User') ?></b>, silakan lakukan pembayaran untuk order <?= $order['id_order'] ?>.
             </div>
-            
+
             <table class="table">
                 <tr>
                     <td>Total Bayar</td>
@@ -42,7 +56,13 @@ if (!$order) {
                 </tr>
                 <tr>
                     <td>Kode Tiket</td>
-                    <td><span class="badge badge bg-primary text-white">AKAN DI MUNCULKAN SETELAH MENGIRIM BUKTI PEMBAYARAN<?= $order['kode_tiket'] ?></span></td>
+                    <td>
+                        <?php if (($order['status'] ?? '') === 'paid' && !empty($order['daftar_kode_tiket'])): ?>
+                            <span class="badge bg-success text-white"><?= htmlspecialchars($order['daftar_kode_tiket']) ?></span>
+                        <?php else: ?>
+                            <span class="badge bg-secondary text-white">Kode tiket akan tampil setelah pembayaran berhasil diverifikasi</span>
+                        <?php endif; ?>
+                    </td>
                 </tr>
             </table>
 
@@ -57,4 +77,5 @@ if (!$order) {
         </div>
     </div>
 </body>
+
 </html>

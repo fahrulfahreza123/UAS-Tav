@@ -38,6 +38,12 @@ $tikets->execute([$id_event]);
                     <label>Jumlah Tiket</label>
                     <input type="number" name="qty" class="form-control" min="1" required>
                 </div>
+                <?php if (isset($_SESSION['error_order'])): ?>
+                    <div class="alert alert-warning py-2">
+                        <?= htmlspecialchars($_SESSION['error_order']) ?>
+                    </div>
+                    <?php unset($_SESSION['error_order']); ?>
+                <?php endif; ?>
                 <button type="submit" class="btn btn-primary">Pesan Sekarang</button>
             </form>
         </div>

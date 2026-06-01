@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             // 5. Update tabel orders dengan nama file bukti_bayar
             // Pastikan kolom 'bukti_bayar' sudah ada di tabel 'orders'
-            $stmt = $pdo->prepare("UPDATE orders SET status = 'menunggu verifikasi', bukti_bayar = ? WHERE id_order = ?");
+            $stmt = $pdo->prepare("UPDATE orders SET status = 'pending', bukti_bayar = ? WHERE id_order = ?");
             $stmt->execute([$file_name, $id_order]);
 
             echo "<script>alert('Bukti pembayaran berhasil dikirim!'); window.location='riwayat.php';</script>";

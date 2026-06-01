@@ -8,11 +8,18 @@ if (!isset($_SESSION['id_user'])) {
 }
 
 $id_user = $_SESSION['id_user'];
-$query = $pdo->prepare("SELECT o.*, e.nama_event FROM orders o 
-                        JOIN order_detail od ON o.id_order = od.id_order 
-                        JOIN tiket t ON od.id_tiket = t.id_tiket 
-                        JOIN event e ON t.id_event = e.id_event 
-                        WHERE o.id_user = ?");
+$query = $pdo->prepare("SELECT 
+                            o.*,
+                            e.nama_event,
+                            GROUP_CONCAT(a.kode_tiket ORDER BY a.id_attendee SEPARATOR ', ') AS daftar_kode_tiket
+                        FROM orders o
+                        JOIN order_detail od ON o.id_order = od.id_order
+                        JOIN tiket t ON od.id_tiket = t.id_tiket
+                        JOIN event e ON t.id_event = e.id_event
+                        LEFT JOIN attendee a ON a.id_detail = od.id_detail
+                        WHERE o.id_user = ?
+                        GROUP BY o.id_order, e.nama_event
+                        ORDER BY o.id_order DESC");
 $query->execute([$id_user]);
 $orders = $query->fetchAll();
 ?>
@@ -33,6 +40,7 @@ $orders = $query->fetchAll();
                     <th>Total</th>
                     <th>Status</th>
                     <th>Kode Tiket</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -40,8 +48,23 @@ $orders = $query->fetchAll();
                 <tr>
                     <td><?= htmlspecialchars($o['nama_event']) ?></td>
                     <td>Rp <?= number_format($o['total']) ?></td>
-                    <td><span class="badge bg-warning"><?= $o['status'] ?></span></td>
-                    <td><span class="badge bg-info">INI KODE TIKET</span></td>
+                    <td>
+                        <?php
+                        $status = strtolower($o['status'] ?? '');
+                        $badge = $status === 'paid' ? 'success' : ($status === 'cancel' ? 'danger' : 'warning text-dark');
+                        ?>
+                        <span class="badge bg-<?= $badge ?>"><?= htmlspecialchars($o['status']) ?></span>
+                    </td>
+                    <td>
+                        <?php if (!empty($o['daftar_kode_tiket'])): ?>
+                            <small><?= htmlspecialchars($o['daftar_kode_tiket']) ?></small>
+                        <?php else: ?>
+                            <span class="badge bg-secondary">Belum tersedia</span>
+                        <?php endif; ?>
+                    </td>
+                    <td>
+                        <a href="detail_tiket.php?id_order=<?= (int) $o['id_order'] ?>" class="btn btn-sm btn-primary">Detail Tiket</a>
+                    </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
