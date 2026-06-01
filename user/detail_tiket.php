@@ -51,89 +51,117 @@ $attendeeStmt = $pdo->prepare("
 ");
 $attendeeStmt->execute([$id_order]);
 $daftarTiket = $attendeeStmt->fetchAll();
+
+$status = strtolower($order['status'] ?? '');
+$badge = $status === 'paid' ? 'success' : ($status === 'cancel' ? 'danger' : 'warning text-dark');
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Tiket - KelolaTiket</title>
+    <title>Detail Tiket - TiketKu</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; }
-        .main-content { margin-left: 260px; padding: 40px; }
-        .card-custom { border: none; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-    </style>
+    <link href="user_style.css" rel="stylesheet">
 </head>
+
 <body>
     <?php include 'sidebar_user.php'; ?>
 
-    <div class="main-content">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="fw-bold m-0">Detail Tiket</h2>
-            <a href="riwayat.php" class="btn btn-outline-secondary">Kembali ke Riwayat</a>
-        </div>
+    <main class="main-content">
+        <div class="page-shell">
+            <div class="page-header">
+                <div>
+                    <div class="eyebrow">Tiket</div>
+                    <h1 class="page-title">Detail Tiket</h1>
+                    <p class="page-subtitle">Informasi pesanan, jadwal event, dan daftar kode tiket kamu.</p>
+                </div>
+                <a href="riwayat.php" class="btn btn-outline-secondary">Kembali ke Riwayat</a>
+            </div>
 
-        <div class="card card-custom p-4 mb-4">
-            <h5 class="fw-bold mb-3"><?= htmlspecialchars($order['nama_event']) ?></h5>
-            <div class="row">
-                <div class="col-md-6 mb-2"><small class="text-muted">Order ID</small><div>#<?= (int) $order['id_order'] ?></div></div>
-                <div class="col-md-6 mb-2"><small class="text-muted">Tanggal Order</small><div><?= date('d M Y H:i', strtotime($order['tanggal_order'])) ?></div></div>
-                <div class="col-md-6 mb-2"><small class="text-muted">Kategori Tiket</small><div><?= htmlspecialchars($order['nama_tiket']) ?></div></div>
-                <div class="col-md-6 mb-2"><small class="text-muted">Jumlah Tiket</small><div><?= (int) $order['qty'] ?></div></div>
-                <div class="col-md-6 mb-2"><small class="text-muted">Venue</small><div><?= htmlspecialchars($order['nama_venue'] ?? '-') ?></div></div>
-                <div class="col-md-6 mb-2"><small class="text-muted">Jadwal Event</small><div><?= date('d M Y', strtotime($order['tanggal'])) ?>, <?= substr($order['jam_mulai'], 0, 5) ?> - <?= substr($order['jam_selesai'], 0, 5) ?></div></div>
-                <div class="col-md-6 mb-2"><small class="text-muted">Total Bayar</small><div class="fw-semibold">Rp <?= number_format((int) $order['total'], 0, ',', '.') ?></div></div>
-                <div class="col-md-6 mb-2">
-                    <small class="text-muted">Status Order</small>
+            <section class="content-card mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
                     <div>
-                        <?php
-                        $status = strtolower($order['status'] ?? '');
-                        $badge = $status === 'paid' ? 'success' : ($status === 'cancel' ? 'danger' : 'warning text-dark');
-                        ?>
-                        <span class="badge bg-<?= $badge ?>"><?= htmlspecialchars($order['status']) ?></span>
+                        <h2 class="h4 fw-bold mb-1"><?= htmlspecialchars($order['nama_event']); ?></h2>
+                        <span class="badge bg-<?= $badge; ?>"><?= htmlspecialchars($order['status']); ?></span>
+                    </div>
+                    <div class="text-md-end">
+                        <div class="text-muted small">Total Bayar</div>
+                        <div class="h4 fw-bold mb-0">Rp <?= number_format((int) $order['total'], 0, ',', '.'); ?></div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="card card-custom p-4">
-            <h5 class="fw-bold mb-3">Daftar Kode Tiket</h5>
-            <div class="table-responsive">
-                <table class="table table-bordered align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th width="60">No</th>
-                            <th>Kode Tiket</th>
-                            <th>Status Check-in</th>
-                            <th>Waktu Check-in</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php if (count($daftarTiket) > 0): ?>
-                            <?php foreach ($daftarTiket as $i => $t): ?>
-                                <tr>
-                                    <td><?= $i + 1 ?></td>
-                                    <td><span class="fw-semibold"><?= htmlspecialchars($t['kode_tiket']) ?></span></td>
-                                    <td>
-                                        <?php if (($t['status_checkin'] ?? '') === 'sudah'): ?>
-                                            <span class="badge bg-success">Sudah Check-in</span>
-                                        <?php else: ?>
-                                            <span class="badge bg-secondary">Belum Check-in</span>
-                                        <?php endif; ?>
-                                    </td>
-                                    <td><?= !empty($t['waktu_checkin']) ? date('d M Y H:i', strtotime($t['waktu_checkin'])) : '-' ?></td>
-                                </tr>
-                            <?php endforeach; ?>
-                        <?php else: ?>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Order ID</div>
+                        <div>#<?= (int) $order['id_order']; ?></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Tanggal Order</div>
+                        <div><?= date('d M Y H:i', strtotime($order['tanggal_order'])); ?></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Kategori Tiket</div>
+                        <div><?= htmlspecialchars($order['nama_tiket']); ?></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Jumlah Tiket</div>
+                        <div><?= (int) $order['qty']; ?> tiket</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Venue</div>
+                        <div><?= htmlspecialchars($order['nama_venue'] ?? '-'); ?></div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Jadwal Event</div>
+                        <div><?= date('d M Y', strtotime($order['tanggal'])); ?>, <?= substr($order['jam_mulai'], 0, 5); ?> - <?= substr($order['jam_selesai'], 0, 5); ?></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-card table-card p-0">
+                <div class="p-4 border-bottom">
+                    <div class="eyebrow mb-1">Kode Tiket</div>
+                    <h2 class="h5 fw-bold mb-0">Daftar Tiket</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
                             <tr>
-                                <td colspan="4" class="text-center text-muted">Belum ada kode tiket.</td>
+                                <th width="70">No</th>
+                                <th>Kode Tiket</th>
+                                <th>Status Check-in</th>
+                                <th>Waktu Check-in</th>
                             </tr>
-                        <?php endif; ?>
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            <?php if (count($daftarTiket) > 0): ?>
+                                <?php foreach ($daftarTiket as $i => $t): ?>
+                                    <tr>
+                                        <td><?= $i + 1; ?></td>
+                                        <td><span class="fw-bold"><?= htmlspecialchars($t['kode_tiket']); ?></span></td>
+                                        <td>
+                                            <?php if (($t['status_checkin'] ?? '') === 'sudah'): ?>
+                                                <span class="badge bg-success">Sudah Check-in</span>
+                                            <?php else: ?>
+                                                <span class="badge bg-secondary">Belum Check-in</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td><?= !empty($t['waktu_checkin']) ? date('d M Y H:i', strtotime($t['waktu_checkin'])) : '-'; ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <tr>
+                                    <td colspan="4" class="empty-state">Belum ada kode tiket.</td>
+                                </tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
-    </div>
+    </main>
 </body>
+
 </html>

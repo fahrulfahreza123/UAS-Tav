@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 01, 2026 at 08:41 AM
+-- Generation Time: Jun 01, 2026 at 03:07 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -47,7 +47,9 @@ INSERT INTO `attendee` (`id_attendee`, `id_detail`, `kode_tiket`, `status_checki
 (5, 3, 'TIK-B1BA64', 'sudah', '2026-05-30 21:54:35'),
 (6, 3, 'TIK-B1C603', 'belum', NULL),
 (7, 4, 'TIK-342A6A', 'belum', NULL),
-(8, 4, 'TIK-34382B', 'belum', NULL);
+(8, 4, 'TIK-34382B', 'belum', NULL),
+(9, 25, 'TIK-6520AB', 'sudah', '2026-06-01 17:14:00'),
+(10, 25, 'TIK-48A2C8', 'sudah', '2026-06-01 17:14:41');
 
 -- --------------------------------------------------------
 
@@ -59,6 +61,7 @@ CREATE TABLE `event` (
   `id_event` int(11) NOT NULL,
   `nama_event` varchar(150) NOT NULL,
   `tanggal` date NOT NULL,
+  `tanggal_selesai` date DEFAULT NULL,
   `jam_mulai` time NOT NULL,
   `jam_selesai` time NOT NULL,
   `deskripsi` text DEFAULT NULL,
@@ -70,11 +73,11 @@ CREATE TABLE `event` (
 -- Dumping data for table `event`
 --
 
-INSERT INTO `event` (`id_event`, `nama_event`, `tanggal`, `jam_mulai`, `jam_selesai`, `deskripsi`, `gambar_event`, `id_venue`) VALUES
-(8, 'tenxi', '2026-05-07', '16:55:00', '13:59:00', 'konserrrrrrr eaaaa', '1779864758_pic5.jpg', 5),
-(9, 'The Milo Konser', '2026-05-25', '19:01:00', '21:20:00', 'rorr', '1779866229_pic8.jpg', 3),
-(10, 'The Milo Konser', '2026-05-25', '20:22:00', '14:26:00', 'asikkk the milo', '1779866579_pic2.jpg', 3),
-(11, 'Teletubies', '2026-05-30', '00:53:00', '00:54:00', 'a', '1780152633_teletubies.jpg', 8);
+INSERT INTO `event` (`id_event`, `nama_event`, `tanggal`, `tanggal_selesai`, `jam_mulai`, `jam_selesai`, `deskripsi`, `gambar_event`, `id_venue`) VALUES
+(8, 'tenxi', '2026-05-07', NULL, '16:55:00', '13:59:00', 'konserrrrrrr eaaaa', '1779864758_pic5.jpg', 5),
+(9, 'The Milo Konser', '2026-05-25', NULL, '19:01:00', '21:20:00', 'rorr', '1779866229_pic8.jpg', 3),
+(10, 'The Milo Konser', '2026-05-25', NULL, '20:22:00', '14:26:00', 'asikkk the milo', '1779866579_pic2.jpg', 3),
+(11, 'Teletubies', '2026-05-30', NULL, '00:53:00', '00:54:00', 'a', '1780152633_teletubies.jpg', 8);
 
 -- --------------------------------------------------------
 
@@ -123,7 +126,8 @@ INSERT INTO `orders` (`id_order`, `id_user`, `tanggal_order`, `total`, `status`,
 (24, 5, '2026-05-30 21:56:02', 90000, '', NULL, '1780152971_teletubies.jpg'),
 (25, 5, '2026-05-30 22:20:42', 1200000, '', NULL, '1780154448_teletubies.jpg'),
 (27, 5, '2026-05-30 22:31:06', 900000, '', NULL, '1780155072_teletubies.jpg'),
-(28, 5, '2026-05-30 22:41:31', 5010000, '', NULL, '1780155695_teletubies.jpg');
+(28, 5, '2026-05-30 22:41:31', 5010000, '', NULL, '1780155695_teletubies.jpg'),
+(29, 5, '2026-06-01 17:11:21', 20000, 'paid', NULL, '1780308730_teletubies.jpg');
 
 -- --------------------------------------------------------
 
@@ -167,7 +171,8 @@ INSERT INTO `order_detail` (`id_detail`, `id_order`, `id_tiket`, `qty`, `subtota
 (21, 24, 8, 9, 90000),
 (22, 25, 6, 8, 1200000),
 (23, 27, 6, 6, 900000),
-(24, 28, 8, 501, 5010000);
+(24, 28, 8, 501, 5010000),
+(25, 29, 8, 2, 20000);
 
 -- --------------------------------------------------------
 
@@ -191,7 +196,7 @@ INSERT INTO `tiket` (`id_tiket`, `id_event`, `nama_tiket`, `harga`, `kuota`) VAL
 (4, 9, 'VVIP', 150000, 20),
 (6, 8, 'Regular', 150000, 30),
 (7, 9, 'VIP', 130000, 20),
-(8, 11, 'VVIP', 10000, 500);
+(8, 11, 'VVIP', 10000, 498);
 
 -- --------------------------------------------------------
 
@@ -333,7 +338,7 @@ ALTER TABLE `voucher`
 -- AUTO_INCREMENT for table `attendee`
 --
 ALTER TABLE `attendee`
-  MODIFY `id_attendee` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_attendee` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `event`
@@ -345,13 +350,13 @@ ALTER TABLE `event`
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `id_order` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+  MODIFY `id_order` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `order_detail`
 --
 ALTER TABLE `order_detail`
-  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `id_detail` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `tiket`

@@ -9,7 +9,7 @@ if (session_status() == PHP_SESSION_NONE) {
 $host = "localhost";
 $user = "root";
 $pass = ""; // Kosongkan jika menggunakan XAMPP, sesuaikan jika WampServer menggunakan password
-$db   = "event_ticket";
+$db   = "event_tiket1";
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8", $user, $pass);

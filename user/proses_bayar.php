@@ -2,15 +2,28 @@
 session_start();
 require_once '../config/koneksi.php';
 
+if (!isset($_SESSION['id_user'])) {
+    header("Location: ../login.php");
+    exit;
+}
+
 // Pastikan request adalah POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id_order = $_POST['id_order'];
+    $id_order = (int) ($_POST['id_order'] ?? 0);
+    $id_user = (int) $_SESSION['id_user'];
+
+    $cekOrder = $pdo->prepare("SELECT id_order FROM orders WHERE id_order = ? AND id_user = ?");
+    $cekOrder->execute([$id_order, $id_user]);
+    if (!$cekOrder->fetch()) {
+        echo "<script>alert('Order tidak ditemukan!'); window.location='riwayat.php';</script>";
+        exit;
+    }
     
     // 1. Cek apakah ada file yang diupload
     if (isset($_FILES['bukti']) && $_FILES['bukti']['error'] === 0) {
         
         // 2. Buat nama file unik untuk menghindari duplikasi
-        $file_name = time() . '_' . $_FILES['bukti']['name'];
+        $file_name = time() . '_' . basename($_FILES['bukti']['name']);
         $tmp_name = $_FILES['bukti']['tmp_name'];
         $upload_dir = '../asset/bukti/';
         
